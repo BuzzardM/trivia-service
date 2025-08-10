@@ -1,6 +1,22 @@
+name: trivia-service
+
 services:
+  trivia-app:
+    build: .
+    container_name: trivia-app
+    environment:
+      - REDIS_HOST=redis
+      - CORS_ALLOWED_ORIGINS=http://localhost:3000
+      - QUIZ_SESSION_TTL=1800
+    ports:
+      - "8080:8080"
+    depends_on:
+      redis:
+        condition: service_healthy
+
   redis:
     image: redis:8-alpine
+    container_name: redis
     command: [ "redis-server", "--appendonly", "yes" ]
     ports:
       - "6379:6379"

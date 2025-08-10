@@ -18,22 +18,11 @@ A Spring Boot REST API service for managing trivia quiz questions and sessions, 
 
 ## Quick Start
 
-### 1. Start Redis
+### 1. Run the Application
 
-Using Docker Compose (recommended):
+Using Docker Compose:
 ```bash
 docker-compose up -d
-```
-
-### 2. Run the Application
-
-```bash
-# Build and run
-./mvnw spring-boot:run
-
-# Or build JAR and run
-./mvnw clean package
-java -jar target/trivia-service-1.0.0.jar
 ```
 
 The service will start on `http://localhost:8080`
